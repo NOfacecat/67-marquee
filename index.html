@@ -74,6 +74,20 @@ button {
 button:active { transform: scale(.97); }
 button:hover { background: #ffffff20; border-color: #dca6ff; }
 #boost { background: linear-gradient(100deg,#8d35c9,#d33c9c); border: 0; }
+#sixSeven {
+  width: 100%; margin-top: 20px; padding: 20px 16px; border: 0; border-radius: 18px;
+  background: linear-gradient(105deg,#8535d1,#e23d9a,#ed8b37);
+  box-shadow: 0 0 28px #c04cff55; font-size: clamp(1.35rem, 5vw, 2rem);
+  letter-spacing: .08em; font-weight: 1000;
+}
+#sixSeven:active { transform: scale(.98); }
+.counter {
+  margin-top: 14px; padding: 16px; border: 1px solid #ffffff2b;
+  border-radius: 16px; background: #ffffff0b;
+}
+.counter-label { color: #d8b9ff; font-size: .8rem; letter-spacing: .16em; font-weight: 800; }
+#count { font-size: clamp(2.8rem, 12vw, 4.5rem); font-weight: 1000; line-height: 1.2; font-variant-numeric: tabular-nums; }
+#message { min-height: 1.4em; color: #f2caff; font-size: .85rem; }
 footer { margin-top: 22px; color: #bda9d0; font-size: .75rem; letter-spacing: .15em; }
 @media (prefers-reduced-motion: reduce) {
   body::before, h1 { animation: none; }
@@ -105,6 +119,14 @@ footer { margin-top: 22px; color: #bda9d0; font-size: .75rem; letter-spacing: .1
       <button id="boost" type="button">🚀 加速！</button>
     </div>
   </section>
+
+  <button id="sixSeven" type="button">🔊 點我！SIX SEVEN！</button>
+  <section class="counter" aria-live="polite">
+    <div class="counter-label">本次造訪的 67 次數</div>
+    <div id="count">0</div>
+    <div id="message">等待下一位 67 信徒……</div>
+  </section>
+
   <footer>67 · 67 · 67 · 67 · 67 · 67 · 67</footer>
 </main>
 <script>
@@ -114,7 +136,11 @@ footer { margin-top: 22px; color: #bda9d0; font-size: .75rem; letter-spacing: .1
   const speedValue = document.getElementById('speedValue');
   const pause = document.getElementById('pause');
   const boost = document.getElementById('boost');
+  const clickButton = document.getElementById('sixSeven');
+  const countDisplay = document.getElementById('count');
+  const message = document.getElementById('message');
   let isPaused = false;
+  let count = 0;
 
   function updateSpeed() {
     document.documentElement.style.setProperty('--speed', speed.value + 's');
@@ -135,6 +161,25 @@ footer { margin-top: 22px; color: #bda9d0; font-size: .75rem; letter-spacing: .1
       pause.textContent = '⏸ 暫停';
     }
   });
+
+  clickButton.addEventListener('click', () => {
+    count += 1;
+    countDisplay.textContent = count.toLocaleString('en-US');
+    message.textContent = count % 10 === 0 ? '67 能量突破！' : 'SIX SEVEN！！';
+
+    // Browser speech synthesis speaks the phrase; no external audio file is needed.
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+      const shout = new SpeechSynthesisUtterance('Six seven!');
+      shout.lang = 'en-US';
+      shout.rate = 0.82;
+      shout.pitch = 1.35;
+      shout.volume = 1;
+      window.speechSynthesis.speak(shout);
+    }
+    clickButton.textContent = '🔥 SIX SEVEN！！再點！';
+  });
+
   updateSpeed();
 })();
 </script>
