@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#090014">
+<meta name="description" content="SIX SEVEN — the 67 machine.">
+<title>67 — SIX SEVEN</title>
+<style>
+:root { color-scheme: dark; --speed: 9s; }
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; }
+body {
+  min-height: 100svh; overflow-x: hidden; color: #fff;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: #090014;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 24px 16px max(24px, env(safe-area-inset-bottom));
+}
+body::before {
+  content: ""; position: fixed; inset: -50%;
+  background: conic-gradient(from 0deg, #ff315f, #ffb52e, #faff36, #38ee72, #32cfff, #a65aff, #ff49b8, #ff315f);
+  filter: blur(90px); opacity: .25; animation: bgspin 18s linear infinite; z-index: -2;
+}
+body::after {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(ellipse at center, transparent 5%, #090014 85%);
+}
+@keyframes bgspin { to { transform: rotate(360deg); } }
+main { width: min(900px, 100%); text-align: center; }
+.eyebrow { letter-spacing: .38em; font-size: .75rem; color: #d8b9ff; font-weight: 800; }
+h1 {
+  margin: 8px 0 4px; font-size: clamp(3.2rem, 13vw, 7rem); line-height: 1;
+  font-weight: 1000; letter-spacing: .04em;
+  background: linear-gradient(90deg,#ff526f,#ffc857,#faff72,#54f5b4,#54dfff,#c28aff,#ff76d1);
+  background-size: 250% auto; color: transparent; background-clip: text;
+  -webkit-background-clip: text; animation: hue 5s linear infinite;
+  filter: drop-shadow(0 0 22px #bb45ff66);
+}
+@keyframes hue { to { background-position: 250% center; } }
+.subtitle { margin: 0 0 28px; color: #d9c8ec; font-size: .9rem; letter-spacing: .18em; }
+.marquee {
+  position: relative; width: 100%; height: clamp(150px, 34vw, 230px);
+  overflow: hidden; display: flex; align-items: center;
+  border: 1px solid #ffffff38; border-radius: 22px;
+  background: #090014bb; box-shadow: 0 0 35px #b13cff2b, inset 0 0 30px #b13cff12;
+}
+.marquee::before, .marquee::after {
+  content: ""; position: absolute; top: 0; bottom: 0; width: 9%; z-index: 2; pointer-events: none;
+}
+.marquee::before { left: 0; background: linear-gradient(90deg,#090014,transparent); }
+.marquee::after { right: 0; background: linear-gradient(270deg,#090014,transparent); }
+.track { display: flex; width: max-content; animation: scroll var(--speed) linear infinite; }
+.track span {
+  white-space: nowrap; font-size: clamp(4rem, 15vw, 8.5rem); line-height: 1;
+  font-weight: 1000; letter-spacing: .06em; padding-right: .22em;
+  color: #fff; text-shadow: 0 0 10px #ff4bd8, 0 0 28px #a44dff, 0 0 48px #30dfff;
+}
+@keyframes scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.controls {
+  margin: 22px auto 0; width: min(560px, 100%); padding: 18px;
+  border: 1px solid #ffffff25; border-radius: 18px; background: #ffffff0b;
+  backdrop-filter: blur(10px); text-align: left;
+}
+.control-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-weight: 750; }
+output { color: #e6c7ff; font-variant-numeric: tabular-nums; }
+input[type=range] { width: 100%; margin: 16px 0 8px; accent-color: #d58aff; cursor: pointer; }
+.buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+button {
+  border: 1px solid #ffffff35; border-radius: 12px; padding: 13px 12px;
+  background: #ffffff12; color: white; font: inherit; font-weight: 800; cursor: pointer;
+  transition: transform .15s, background .15s, border-color .15s;
+}
+button:active { transform: scale(.97); }
+button:hover { background: #ffffff20; border-color: #dca6ff; }
+#boost { background: linear-gradient(100deg,#8d35c9,#d33c9c); border: 0; }
+#sixSeven {
+  width: 100%; margin-top: 20px; padding: 20px 16px; border: 0; border-radius: 18px;
+  background: linear-gradient(105deg,#8535d1,#e23d9a,#ed8b37);
+  box-shadow: 0 0 28px #c04cff55; font-size: clamp(1.35rem, 5vw, 2rem);
+  letter-spacing: .08em; font-weight: 1000;
+}
+#sixSeven:active { transform: scale(.98); }
+.counter {
+  margin-top: 14px; padding: 16px; border: 1px solid #ffffff2b;
+  border-radius: 16px; background: #ffffff0b;
+}
+.counter-label { color: #d8b9ff; font-size: .8rem; letter-spacing: .16em; font-weight: 800; }
+#count { font-size: clamp(2.8rem, 12vw, 4.5rem); font-weight: 1000; line-height: 1.2; font-variant-numeric: tabular-nums; }
+#message { min-height: 1.4em; color: #f2caff; font-size: .85rem; }
+footer { margin-top: 22px; color: #bda9d0; font-size: .75rem; letter-spacing: .15em; }
+@media (prefers-reduced-motion: reduce) {
+  body::before, h1 { animation: none; }
+  .track { animation-duration: 30s; }
+}
+</style>
+</head>
+<body>
+<main>
+  <div class="eyebrow">THE INTERNET'S MOST IMPORTANT NUMBER</div>
+  <h1>SIX SEVEN</h1>
+  <p class="subtitle">WELCOME TO THE 67 ZONE</p>
+
+  <section class="marquee" aria-label="67 無限跑馬燈">
+    <div class="track" id="track">
+      <span>67&nbsp; 67&nbsp; 67&nbsp; 67&nbsp; 67&nbsp; 67&nbsp; 67&nbsp; 67&nbsp; 67&nbsp; 67&nbsp; 67&nbsp; 67&nbsp; </span>
+      <span aria-hidden="true">67&nbsp; 67&nbsp; 67&nbsp; 67&nbsp; 67&nbsp; 67&nbsp; 67&nbsp; 67&nbsp; 67&nbsp; 67&nbsp; 67&nbsp; 67&nbsp; </span>
+    </div>
+  </section>
+
+  <section class="controls" aria-label="跑馬燈控制">
+    <div class="control-head">
+      <label for="speed">跑馬燈速度</label>
+      <output id="speedValue" for="speed">9 秒／圈</output>
+    </div>
+    <input id="speed" type="range" min="2" max="20" step="1" value="9">
+    <div class="buttons">
+      <button id="pause" type="button">⏸ 暫停</button>
+      <button id="boost" type="button">🚀 加速！</button>
+    </div>
+  </section>
+
+  <button id="sixSeven" type="button">🔊 點我！SIX SEVEN！</button>
+  <section class="counter" aria-live="polite">
+    <div class="counter-label">本次造訪的 67 次數</div>
+    <div id="count">0</div>
+    <div id="message">等待下一位 67 信徒……</div>
+  </section>
+
+  <footer>67 · 67 · 67 · 67 · 67 · 67 · 67</footer>
+</main>
+<script>
+(() => {
+  const track = document.getElementById('track');
+  const speed = document.getElementById('speed');
+  const speedValue = document.getElementById('speedValue');
+  const pause = document.getElementById('pause');
+  const boost = document.getElementById('boost');
+  const clickButton = document.getElementById('sixSeven');
+  const countDisplay = document.getElementById('count');
+  const message = document.getElementById('message');
+  let isPaused = false;
+  let count = 0;
+
+  function updateSpeed() {
+    document.documentElement.style.setProperty('--speed', speed.value + 's');
+    speedValue.textContent = speed.value + ' 秒／圈';
+  }
+  speed.addEventListener('input', updateSpeed);
+  pause.addEventListener('click', () => {
+    isPaused = !isPaused;
+    track.style.animationPlayState = isPaused ? 'paused' : 'running';
+    pause.textContent = isPaused ? '▶ 繼續' : '⏸ 暫停';
+  });
+  boost.addEventListener('click', () => {
+    speed.value = '2';
+    updateSpeed();
+    if (isPaused) {
+      isPaused = false;
+      track.style.animationPlayState = 'running';
+      pause.textContent = '⏸ 暫停';
+    }
+  });
+
+  clickButton.addEventListener('click', () => {
+    count += 1;
+    countDisplay.textContent = count.toLocaleString('en-US');
+    message.textContent = count % 10 === 0 ? '67 能量突破！' : 'SIX SEVEN！！';
+
+    // Browser speech synthesis speaks the phrase; no external audio file is needed.
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+      const shout = new SpeechSynthesisUtterance('Six seven!');
+      shout.lang = 'en-US';
+      shout.rate = 0.82;
+      shout.pitch = 1.35;
+      shout.volume = 1;
+      window.speechSynthesis.speak(shout);
+    }
+    clickButton.textContent = '🔥 SIX SEVEN！！再點！';
+  });
+
+  updateSpeed();
+})();
+</script>
+</body>
+</html>
